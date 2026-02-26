@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+
+<head>
+    <title>Слова в языке</title>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link href="/css/output.css" rel="stylesheet">
+</head>
+
+<body class="bg-gray-900 font-sans text-gray-100">
+    <div class="container mx-auto px-4 py-8">
+        <h1 class="text-3xl font-bold text-center mb-8">Слова в языке</h1>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-2 lg:grid-cols-2 gap-6">
+            <div th:each="word : ${words}" class="bg-gray-800 rounded-lg shadow-lg overflow-hidden relative">
+                <!-- Контейнер для текста и иконки -->
+                <div class="flex flex-row">
+                    <!-- Русский текст -->
+                    <div class="w-1/2 p-8 text-center">
+                        <p th:text="${word.russianText}" class="text-xl font-semibold"></p>
+                    </div>
+
+                    <!-- Перевод -->
+                    <div class="w-1/2 p-8 bg-gray-700 text-center">
+                        <p th:text="${word.translateText}" class="text-xl font-semibold"></p>
+                    </div>
+                </div>
+
+                <!-- Иконка volume -->
+                <div class="absolute inset-0 flex items-center justify-center pointer-events-none">
+                    <div class="w-10 h-10 rounded-full shadow-md bg-gray-600 flex items-center justify-center">
+                        <img src="/images/volume.png" alt="Volume Icon" class="w-8 h-8">
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</body>
+
+</html>
